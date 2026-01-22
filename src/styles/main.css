@@ -1,0 +1,770 @@
+@import "highlight.js/styles/github-dark.min.css";
+/* You can choose any theme: atom-one-dark, github, solarized-dark, vs2015… */
+
+.lesson-layout {
+  display: flex;
+  gap: 20px;
+}
+
+/* Sidebar */
+.lesson-sidebar {
+  width: 280px;
+  position: sticky;
+  top: 20px;
+  height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-item {
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.lesson-item:hover {
+  background: #f0f0f0;
+}
+
+.active-lesson {
+  background: #007bff;
+  color: white;
+}
+
+/* Lesson Content */
+.lesson-content {
+  flex: 1;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Code block styling */
+.lesson-html pre {
+  background: #0d1117;
+  color: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.lesson-html code {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Layout */
+.lesson-layout {
+  display: flex;
+  gap: 20px;
+}
+
+/* Sidebar */
+.lesson-sidebar {
+  width: 280px;
+  position: sticky;
+  top: 20px;
+  height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Sidebar Search */
+.lesson-search {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Lesson Items */
+.lesson-item {
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.lesson-item:hover {
+  background: #f0f0f0;
+}
+
+.active-lesson {
+  background: #007bff;
+  color: white;
+}
+
+/* Main Content */
+.lesson-content {
+  flex: 1;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Code Blocks */
+.lesson-html pre {
+  background: #0d1117;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+/* Dark Mode */
+.dark-mode .lesson-sidebar {
+  background: #1e1e1e;
+  color: #ddd;
+}
+
+.dark-mode .lesson-item:hover {
+  background: #333;
+}
+
+.dark-mode .active-lesson {
+  background: #005fcc;
+}
+
+.dark-mode .lesson-content {
+  background: #1e1e1e;
+  color: #ddd;
+}
+
+.dark-toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.voice-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.speed-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #aaa;
+}
+
+/* Scrollable lesson content area */
+.scroll-container {
+  max-height: 75vh;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* Smooth scrollbar */
+.scroll-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 35px;
+  width: 48px;
+  height: 48px;
+  background: #007bff;
+  color: white;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  transition: all 0.2s ease;
+}
+
+.back-to-top:hover {
+  background: #0056b3;
+  transform: scale(1.1);
+}
+
+
+/* GLOBAL RESET */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, #edf6ff 0%, #f8fbff 100%);
+  color: #1a1a1a;
+}
+
+a { text-decoration: none; }
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 25px;
+  background: white;
+  border-bottom: 1px solid #e6e9ef;
+}
+
+.navbar-logo a {
+  font-size: 26px;
+  font-weight: bold;
+  color: #0066ff;
+}
+
+.navbar-right .login-btn,
+.navbar-right .signup-btn,
+.logout-btn {
+  margin-left: 10px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.login-btn {
+  background: #e7f0ff;
+  color: #0066ff;
+}
+
+.signup-btn {
+  background: #0066ff;
+  color: white;
+}
+
+.logout-btn {
+  background: #ff3b3b;
+  color: white;
+}
+
+/* HOME PAGE */
+.home-title {
+  font-size: 40px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.home-subtitle {
+  text-align: center;
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.search-input {
+  display: block;
+  margin: auto;
+  width: 60%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #cfd8e6;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 0 30px;
+}
+
+.topic-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+  transition: 0.2s;
+  color: #1a1a1a;
+}
+
+.topic-card:hover {
+  transform: translateY(-4px);
+}
+
+/* TOPIC PAGE */
+.topic-container { padding: 30px; }
+
+.page-title { font-size: 32px; }
+
+.section-title { margin-top: 25px; }
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.lesson-card {
+  padding: 15px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.quiz-start-box {
+  margin-top: 30px;
+}
+
+.quiz-start-btn {
+  background: #007aff;
+  padding: 12px 16px;
+  color: white;
+  border-radius: 8px;
+}
+
+/* LESSON CONTENT */
+.lesson-content-card {
+  padding: 25px;
+  background: white;
+  margin: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+/* CHATBOT */
+.chatbot-container {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 999;
+}
+
+.chatbot-bubble {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 12px;
+  border-radius: 60px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: 0.2s;
+}
+
+.chatbot-bubble:hover { transform: scale(1.05); }
+
+
+
+/* Floating Button */
+.chatbot-button {
+  position: fixed !important;
+  bottom: 25px !important;
+  right: 25px !important;
+  width: 80px !important;
+  height: 80px !important;
+  cursor: pointer;
+  z-index: 2000 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Circle with pulse */
+.bot-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* allow Lottie to show */
+  animation: pulse 2s infinite ease-in-out;
+}
+
+
+
+
+
+/* Ensure Lottie animation fits */
+.bot-icon svg,
+.bot-icon canvas {
+  width: 70% !important;
+  height: 70% !important;
+}
+
+/* Chat Window */
+.chat-window {
+  position: fixed;
+  bottom: 120px;
+  right: 25px;
+  width: 350px;
+  height: 480px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1001;
+}
+
+.chat-header {
+  background: #4d73ff;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background: #f4f6ff;
+}
+
+.msg {
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  max-width: 80%;
+  word-wrap: break-word;
+}
+
+.msg.user {
+  background: #4d73ff;
+  color: white;
+  margin-left: auto;
+}
+
+.msg.bot {
+  background: #eceffd;
+  color: black;
+}
+
+/* Input */
+.chat-input-box {
+  padding: 10px;
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input-box input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+}
+
+.chat-input-box button {
+  padding: 8px 12px;
+  background: #4d73ff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+/* Loader */
+.loader {
+  margin: 50px auto;
+  border: 4px solid #eee;
+  border-top: 4px solid #0066ff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52,105,255,0.5); }
+  50% { transform: scale(1.07); box-shadow: 0 0 0 15px rgba(52,105,255,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52,105,255,0); }
+}
+
+/* --- STYLE A2: NEON ROBOT + ORBIT RING --- */
+
+.chatbot-button {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0b0f1a 20%, #000 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2000;
+
+  box-shadow:
+    0 0 30px rgba(0, 225, 255, 0.9),
+    0 0 60px rgba(0, 225, 255, 0.7),
+    0 0 100px rgba(0, 225, 255, 0.5);
+
+  animation: glowPulseA2 2.2s ease-in-out infinite;
+  position: fixed;
+}
+
+/* Robot Emoji */
+.chatbot-face {
+  font-size: 48px;
+  color: #00f6ff;
+  z-index: 3;
+
+  text-shadow:
+    0 0 15px rgba(0, 255, 255, 1),
+    0 0 25px rgba(0, 255, 255, 0.7),
+    0 0 40px rgba(0, 255, 255, 0.6);
+
+  animation: robotFloatA2 2.1s ease-in-out infinite;
+}
+
+/* Orbiting Ring */
+.orbit-ring {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 3px solid rgba(0, 255, 255, 0.4);
+  border-radius: 50%;
+  animation: orbitSpinA2 4.2s linear infinite;
+  z-index: 1;
+
+  box-shadow:
+    0 0 12px rgba(0, 255, 255, 0.6),
+    inset 0 0 18px rgba(0, 255, 255, 0.4);
+}
+
+/* Glow pulsing animation */
+@keyframes glowPulseA2 {
+  0% {
+    box-shadow:
+      0 0 20px rgba(0, 225, 255, .7),
+      0 0 40px rgba(0, 225, 255, .5);
+  }
+  50% {
+    box-shadow:
+      0 0 60px rgba(0, 225, 255, 1),
+      0 0 120px rgba(0, 225, 255, .9);
+  }
+  100% {
+    box-shadow:
+      0 0 20px rgba(0, 225, 255, .7),
+      0 0 40px rgba(0, 225, 255, .5);
+  }
+}
+
+/* Robot floating animation */
+@keyframes robotFloatA2 {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* Orbit spinning animation */
+@keyframes orbitSpinA2 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.msg.bot h1,
+.msg.bot h2,
+.msg.bot h3 {
+  margin-top: 10px;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.msg.bot p {
+  margin-bottom: 8px;
+}
+
+.msg.bot ul, 
+.msg.bot ol {
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+.msg.bot code {
+  background: #f4f4f4;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.msg.bot pre code {
+  background: #0d1117;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  display: block;
+  overflow-x: auto;
+}
+
+/* ------------------------ */
+/* GLOBAL THEME DEFINITIONS */
+/* ------------------------ */
+
+body.light {
+  background: linear-gradient(180deg, #edf6ff 0%, #f8fbff 100%);
+  color: #1a1a1a;
+}
+
+body.dark-mode {
+  background: #0e0f14 !important;
+  color: #e6e6e6 !important;
+}
+
+/* Cards, Containers, Lesson Page */
+body.dark-mode .topic-card,
+body.dark-mode .lesson-content,
+body.dark-mode .lesson-sidebar,
+body.dark-mode .lesson-content-card,
+body.dark-mode .chat-window {
+  background: #1b1c22 !important;
+  color: #e6e6e6 !important;
+  box-shadow: 0 0 10px rgba(255,255,255,0.05) !important;
+}
+
+/* Sidebar Items */
+body.dark-mode .lesson-item:hover {
+  background: #2a2c33 !important;
+}
+
+body.dark-mode .active-lesson {
+  background: #005fcc !important;
+}
+
+/* Navbar */
+body.dark-mode .navbar {
+  background: #15161a !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+body.dark-mode .navbar-logo a {
+  color: #4d8dff !important;
+}
+
+/* Home Topic Cards */
+body.dark-mode .topic-card:hover {
+  background: #2a2c33 !important;
+}
+
+/* Search Input */
+body.dark-mode .search-input {
+  background: #1b1c22;
+  color: white;
+  border: 1px solid #444;
+}
+
+/* Chatbot Bubble */
+body.dark-mode .chatbot-button .chatbot-face {
+  color: white;
+}
+
+body.dark-mode .chat-window {
+  background: #1d1f24;
+}
+
+/* Messages */
+body.dark-mode .msg.bot {
+  background: #2d2f36 !important;
+  color: #e6e6e6 !important;
+}
+
+body.dark-mode .msg.user {
+  background: #4d73ff !important;
+  color: white !important;
+}
+
+/* Inputs */
+body.dark-mode input,
+body.dark-mode textarea {
+  background: #1d1f24 !important;
+  color: white !important;
+  border: 1px solid #555 !important;
+}
+
+/* Buttons */
+body.dark-mode button {
+  color: white;
+}
+
+/* Username display in navbar */
+.nav-username {
+  margin-right: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Animated Logout Button */
+.animated-logout {
+  transition: 0.25s ease;
+  box-shadow: 0px 4px 12px rgba(255, 59, 59, 0.3);
+}
+
+.animated-logout:hover {
+  transform: scale(1.05);
+  background: #ff5252;
+}
+
+/* Logout click animation */
+.logout-anim {
+  animation: popOut 0.6s forwards;
+}
+
+@keyframes popOut {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.no-underline,
+.no-underline:link,
+.no-underline:visited,
+.no-underline:hover,
+.no-underline:active {
+  text-decoration: none !important;
+}
+
+/* Topic card image */
+.topic-image {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
