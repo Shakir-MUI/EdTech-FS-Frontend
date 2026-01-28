@@ -60,7 +60,7 @@ export default function Home() {
               onClick={() => navigate(`/topic/${topic.slug}`)}
             >
               <img
-                src={topic.image || "/default-topic.png"}
+                src={topic.image ? topic.image : "/default-topic.png"}
                 alt={topic.title}
                 className="topic-image"
                 onError={(e) => {
