@@ -1,47 +1,61 @@
 import axios from "axios";
 
+// Base URL from environment (Vite)
+const API_BASE_URL =
+  import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:8000";
+
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8000/api",
+  baseURL: `${API_BASE_URL}/api`,
 });
 
-// Attach access token
+// ================================
+// REQUEST INTERCEPTOR
+// ================================
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("access_token");
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
   return config;
 });
 
-// AUTO-REFRESH TOKEN WHEN EXPIRED
+// ================================
+// RESPONSE INTERCEPTOR (AUTO REFRESH)
+// ================================
 api.interceptors.response.use(
   (response) => response,
 
   async (error) => {
     const originalRequest = error.config;
 
-    // If 401 due to token expiration
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (
+      error.response?.status === 401 &&
+      !originalRequest._retry
+    ) {
       originalRequest._retry = true;
 
       const refreshToken = localStorage.getItem("refresh_token");
-
       if (!refreshToken) {
-        console.warn("No refresh token");
+        console.warn("No refresh token found");
         return Promise.reject(error);
       }
 
       try {
-        const res = await axios.post("http://127.0.0.1:8000/api/auth/token/refresh/", {
-          refresh: refreshToken,
-        });
+        const res = await axios.post(
+          `${API_BASE_URL}/api/auth/token/refresh/`,
+          { refresh: refreshToken }
+        );
 
         localStorage.setItem("access_token", res.data.access);
 
-        // Retry original request
-        originalRequest.headers.Authorization = `Bearer ${res.data.access}`;
+        originalRequest.headers.Authorization =
+          `Bearer ${res.data.access}`;
+
         return api(originalRequest);
 
       } catch (refreshError) {
-        console.error("Refresh token failed");
+        console.error("Token refresh failed");
+        localStorage.clear();
         return Promise.reject(refreshError);
       }
     }
